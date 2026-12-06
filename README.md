@@ -1,6 +1,6 @@
 # Composio OAuth Guide (OAuth Readiness & Setup Navigator)
 
-> **Live Experience:** [Live App URL](https://your-app.vercel.app) *(replace with your deployed Vercel URL)*
+> **Live Experience:** [[Live App URL](https://composio-oauth-guide-weld.vercel.app/#directory)]
 
 An interactive OAuth 2.0 readiness library and live AI research agent that helps AI agent developers move smoothly from **Composio Managed Auth** prototypes to **custom production OAuth 2.0 credentials** (`client_id` + `client_secret`)—surfacing exact callback rules, least-privilege scopes, portal handoffs, and hidden review walls before launch.
 
