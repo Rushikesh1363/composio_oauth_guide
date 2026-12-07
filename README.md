@@ -33,21 +33,7 @@ Every guide connects directly to Composio's managed-auth lifecycle: surfacing **
 
 ---
 
-## 2. Real-Source Verification & Audit Log
-
-Concrete discrepancies uncovered and corrected by testing real developer consoles and official OAuth documentation:
-
-| Provider | Initial Assumption / Common Pitfall | Real Portal & Official Docs Finding | Verification Status |
-| :--- | :--- | :--- | :--- |
-| **GitHub** | "Create any GitHub OAuth app—tokens refresh automatically and `/access_token` returns JSON." | Verified in `github.com/settings/developers`: GitHub splits **Classic OAuth Apps** (4-field instant form, **1 callback URL max**, broad `repo` scopes, **non-expiring tokens**) from **GitHub Apps** (fine-grained per-repo access, 10 callbacks, **1-hour expiring user tokens**). In addition, `POST /login/oauth/access_token` returns URL-encoded form text unless `Accept: application/json` is explicitly sent. | `Tested in Portal` · `Important Nuance` |
-| **Google / Gmail** | "Enable Gmail API, add redirect URI, and ship to external users in a few days." | Verified in `console.cloud.google.com`: External apps start in **`Testing` mode** capped at **100 manually listed Test Users**, and Testing-mode refresh tokens **expire after 7 days**. Requesting Restricted scopes (`gmail.readonly`, `gmail.modify`) triggers Trust & Safety review, Search Console domain verification, an unlisted YouTube demo video showing `client_id` in the URL bar, and a mandatory annual paid **CASA Tier 2 Security Audit** (`$500–$4,500+`, ~3–6 weeks). Using only `gmail.send` (Sensitive) avoids CASA. | `Tested in Portal` · `Official Docs` · `Verify in Portal` (exact CASA lab pricing/SLA) |
-| **Slack** | "You must wait weeks for Slack App Directory approval before testing across external workspaces." | Verified in `api.slack.com/apps`: Slack supports **JSON/YAML App Manifests** to configure scopes, redirect URLs, and `token_rotation_enabled: true` in seconds. **Key distinction:** Enabling *Public Distribution* unblocks multi-workspace beta installs immediately, whereas *Slack App Directory / Marketplace Review* is a separate listing queue with **no published binding SLA** (typically 1–2 weeks). Plain `http://localhost` redirects are rejected (HTTPS mandatory). | `Tested in Portal` · `Important Nuance` · `Verify in Portal` (Directory review SLA) |
-| **Notion** | "Create a Notion integration and copy its OAuth credentials immediately." | New integrations default to **Internal** (static `ntn_...` token—not OAuth). External OAuth requires toggling Distribution to **Public**, supplying live Privacy Policy & Terms URLs, configuring Capabilities (no URL `scope=` param), and using **HTTP Basic Auth** on `POST /v1/oauth/token`. | `Official Docs` · `Important Nuance` |
-| **HubSpot** | "Create a HubSpot OAuth app inside your regular HubSpot CRM portal." | Standard CRM portals only create single-account **Private Apps**; multi-tenant OAuth requires a **Public App** inside a separate **HubSpot App Developer Account**. Required scopes in the UI must match the `scope=` query parameter verbatim or HubSpot throws `MISSING_SCOPES`. Access tokens expire every 30 minutes. | `Official Docs` · `Important Nuance` |
-
----
-
-## 3. Local Setup Instructions
+## 2. Local Setup Instructions
 
 ### Prerequisites
 - Python 3.10+
@@ -84,7 +70,7 @@ Open `http://localhost:5173`.
 
 ---
 
-## 4. Production Deployment (Render + Vercel)
+## 3. Production Deployment (Render + Vercel)
 
 ### Backend on Render (Web Service)
 - **Root Directory:** `backend`
@@ -105,7 +91,7 @@ Open `http://localhost:5173`.
 
 ---
 
-## 5. Limitations & Next Steps
+## 4. Limitations & Next Steps
 
 ### Known Limitations
 - **Login-Walled Enterprise Portals:** Enterprise platforms whose OAuth docs or developer consoles sit behind partner contracts, NDAs, or paid admin logins (e.g., Salesforce Enterprise sandboxes, NetSuite, SAP, banking APIs) cannot be read by public web fetchers; the pipeline degrades gracefully and flags those claims as `Verify in Portal`.
