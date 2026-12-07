@@ -133,7 +133,7 @@ export default function GuidePage() {
       .then((data) => {
         if (active) {
           setGuide(data);
-          document.title = `${data.app_name} OAuth Setup — Composio OAuth Guide`;
+          document.title = `${data.app_name} OAuth Setup — OAuth Guide`;
         }
       })
       .catch((err) => {
@@ -147,7 +147,7 @@ export default function GuidePage() {
 
     return () => {
       active = false;
-      document.title = "Composio OAuth Guide";
+      document.title = "OAuth Guide";
     };
   }, [slug]);
 

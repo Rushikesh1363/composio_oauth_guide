@@ -236,7 +236,7 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-slate-900"
           >
             <Compass className="h-4 w-4 text-indigo-600" />
-            Composio OAuth Guide
+            OAuth Guide
           </Link>
           <a
             href="#directory"
@@ -462,10 +462,9 @@ export default function HomePage() {
       <footer className="mt-20 border-t border-slate-200/70 py-10">
         <div className="mx-auto max-w-xl px-6 text-center">
           <p className="text-xs leading-relaxed text-slate-500">
-            Composio OAuth Guide helps developers move from prototype to
-            production credentials without guesswork. Search any provider to
-            uncover exact scopes, callback rules, and review blockers in one
-            place.
+            OAuth Guide helps developers move from prototype to production
+            credentials without guesswork. Search any provider to uncover exact
+            scopes, callback rules, and review blockers in one place.
           </p>
         </div>
       </footer>

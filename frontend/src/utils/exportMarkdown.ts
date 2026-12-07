@@ -91,7 +91,7 @@ export function exportGuideToMarkdown(guide: OAuthGuide): string {
 
   lines.push("---");
   lines.push(
-    "*Generated with Composio OAuth Guide — confirm portal labels before submitting for review.*"
+    "*Generated with OAuth Guide — confirm portal labels before submitting for review.*"
   );
 
   return lines.join("\n");
